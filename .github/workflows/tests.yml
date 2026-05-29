@@ -7,10 +7,21 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
       - uses: actions/checkout@v4
+
       - uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
+
       - run: uv sync --all-groups
-      - run: uv run pytest
+
+      - run: uv run pytest --cov=orchestration --cov-report=term-missing --cov-report=xml --cov-fail-under=90
+
+      - uses: MishaKav/pytest-coverage-comment@main
+        with:
+          pytest-xml-coverage-path: ./coverage.xml
+          report-only-changed-files: true
