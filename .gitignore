@@ -9,4 +9,7 @@ wheels/
 # Virtual environments
 .venv
 
+# Hidden Files
+.env
+
 Nudge PRD.md
