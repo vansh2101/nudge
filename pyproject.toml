@@ -16,3 +16,15 @@ dependencies = [
     "pydantic-ai>=1.103.0",
     "python-dotenv>=1.2.2",
 ]
+
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+    "pytest-asyncio>=1.4.0",
+]
+
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
