@@ -20,5 +20,5 @@ jobs:
 
       - uses: MishaKav/pytest-coverage-comment@main
         with:
-          pytest-coverage-path: ./coverage.xml
+          coverage-path: ./coverage.xml
           report-only-changed-files: true
