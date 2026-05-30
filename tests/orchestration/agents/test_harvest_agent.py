@@ -4,7 +4,7 @@ import pytest
 
 from orchestration.agents.harvest.agent import HarvestAgent
 from orchestration.agents.harvest.models import HarvestConfig, HarvestResult
-from orchestration.constants import HARVEST_AGENT
+from config.constants import HARVEST_AGENT
 
 
 @pytest.fixture
@@ -26,12 +26,13 @@ class TestInitAgent:
     @staticmethod
     def test_creates_google_provider(agent):
         with (
+            patch("orchestration.agents.harvest.agent.settings") as mock_settings,
             patch("orchestration.agents.harvest.agent.GoogleProvider") as mock_provider,
             patch("orchestration.agents.harvest.agent.GoogleModel"),
             patch("orchestration.agents.harvest.agent.Agent"),
         ):
             agent._init_agent([])
-        mock_provider.assert_called_once_with()
+        mock_provider.assert_called_once_with(api_key=mock_settings.GOOGLE_API_KEY)
 
     @staticmethod
     def test_creates_google_model(agent):
