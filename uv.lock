@@ -1621,7 +1621,6 @@ source = { editable = "." }
 dependencies = [
     { name = "aiolimiter" },
     { name = "pydantic-ai" },
-    { name = "python-dotenv" },
 ]
 
 [package.dev-dependencies]
@@ -1636,7 +1635,6 @@ dev = [
 requires-dist = [
     { name = "aiolimiter", specifier = ">=1.2.1" },
     { name = "pydantic-ai", specifier = ">=1.103.0" },
-    { name = "python-dotenv", specifier = ">=1.2.2" },
 ]
 
 [package.metadata.requires-dev]

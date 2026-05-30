@@ -4,7 +4,7 @@ import pytest
 
 from orchestration.agents.disruptor.agent import DisruptorAgent
 from orchestration.agents.disruptor.models import DisruptorConfig, DisruptorResult
-from orchestration.constants import DISRUPTOR_AGENT
+from config.constants import DISRUPTOR_AGENT
 
 
 @pytest.fixture
@@ -29,14 +29,15 @@ class TestInstantiation:
     @staticmethod
     def test_creates_openrouter_provider():
         with (
+            patch("orchestration.agents.disruptor.agent.settings") as mock_settings,
             patch(
                 "orchestration.agents.disruptor.agent.OpenRouterProvider"
             ) as mock_provider,
             patch("orchestration.agents.disruptor.agent.OpenRouterModel"),
             patch("orchestration.agents.disruptor.agent.Agent"),
         ):
-            agent = DisruptorAgent()
-        mock_provider.assert_called_once_with()
+            DisruptorAgent()
+        mock_provider.assert_called_once_with(api_key=mock_settings.OPENROUTER_API_KEY)
 
     @staticmethod
     def test_creates_openrouter_model():

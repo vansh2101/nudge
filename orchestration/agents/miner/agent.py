@@ -4,8 +4,9 @@ from pydantic_ai import Agent
 from pydantic_ai.models.openrouter import OpenRouterModel
 from pydantic_ai.providers.openrouter import OpenRouterProvider
 
+from config.constants import MINER_AGENT
+from config.settings import settings
 from orchestration.agents.base import BaseAgent
-from orchestration.constants import MINER_AGENT
 from orchestration.logger import logger
 from orchestration.agents.miner.models import MinerConfig, MinerResult
 
@@ -17,7 +18,9 @@ class MinerAgent(BaseAgent):
     def __init__(self):
         super().__init__(MINER_AGENT, rate_limit=RPM)
 
-        provider = OpenRouterProvider()
+        provider = OpenRouterProvider(
+            api_key=settings.OPENROUTER_API_KEY
+        )
         model = OpenRouterModel(
             model_name="nvidia/nemotron-3-super-120b-a12b:free",
             provider=provider,

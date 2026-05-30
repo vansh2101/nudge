@@ -4,7 +4,7 @@ import pytest
 
 from orchestration.agents.editor.agent import EditorAgent
 from orchestration.agents.editor.models import EditorConfig, EditorResult
-from orchestration.constants import EDITOR_AGENT
+from config.constants import EDITOR_AGENT
 
 
 @pytest.fixture
@@ -29,12 +29,13 @@ class TestInstantiation:
     @staticmethod
     def test_creates_google_provider():
         with (
+            patch("orchestration.agents.editor.agent.settings") as mock_settings,
             patch("orchestration.agents.editor.agent.GoogleProvider") as mock_provider,
             patch("orchestration.agents.editor.agent.GoogleModel"),
             patch("orchestration.agents.editor.agent.Agent"),
         ):
-            agent = EditorAgent()
-        mock_provider.assert_called_once_with()
+            EditorAgent()
+        mock_provider.assert_called_once_with(api_key=mock_settings.GOOGLE_API_KEY)
 
     @staticmethod
     def test_creates_google_model():
