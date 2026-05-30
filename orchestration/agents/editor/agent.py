@@ -4,8 +4,9 @@ from pydantic_ai import Agent
 from pydantic_ai.models.google import GoogleModel
 from pydantic_ai.providers.google import GoogleProvider
 
+from config.constants import EDITOR_AGENT
+from config.settings import settings
 from orchestration.agents.base import BaseAgent
-from orchestration.constants import EDITOR_AGENT
 from orchestration.logger import logger
 from orchestration.agents.editor.models import EditorConfig, EditorResult
 
@@ -17,7 +18,9 @@ class EditorAgent(BaseAgent):
     def __init__(self):
         super().__init__(EDITOR_AGENT, rate_limit=RPM)
 
-        provider = GoogleProvider()
+        provider = GoogleProvider(
+            api_key=settings.GOOGLE_API_KEY
+        )
         model = GoogleModel(
             model_name="gemini-3.5-flash",
             provider=provider,

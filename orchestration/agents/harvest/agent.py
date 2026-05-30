@@ -4,8 +4,9 @@ from pydantic_ai import Agent
 from pydantic_ai.models.google import GoogleModel
 from pydantic_ai.providers.google import GoogleProvider
 
+from config.constants import HARVEST_AGENT
+from config.settings import settings
 from orchestration.agents.base import BaseAgent
-from orchestration.constants import HARVEST_AGENT
 from orchestration.logger import logger
 from orchestration.agents.harvest.models import HarvestConfig, HarvestResult
 
@@ -18,7 +19,9 @@ class HarvestAgent(BaseAgent):
         super().__init__(HARVEST_AGENT, rate_limit=RPM)
 
     def _init_agent(self, mcp_servers: list):
-        provider = GoogleProvider()
+        provider = GoogleProvider(
+            api_key=settings.GOOGLE_API_KEY
+        )
         model = GoogleModel(
             model_name="gemma-4-31b-it",
             provider=provider,
