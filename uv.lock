@@ -121,6 +121,15 @@ wheels = [
 ]
 
 [[package]]
+name = "aiolimiter"
+version = "1.2.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/f1/23/b52debf471f7a1e42e362d959a3982bdcb4fe13a5d46e63d28868807a79c/aiolimiter-1.2.1.tar.gz", hash = "sha256:e02a37ea1a855d9e832252a105420ad4d15011505512a1a1d814647451b5cca9", size = 7185, upload-time = "2024-12-08T15:31:51.496Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/f3/ba/df6e8e1045aebc4778d19b8a3a9bc1808adb1619ba94ca354d9ba17d86c3/aiolimiter-1.2.1-py3-none-any.whl", hash = "sha256:d3f249e9059a20badcb56b61601a83556133655c11d1eb3dd3e04ff069e5f3c7", size = 6711, upload-time = "2024-12-08T15:31:49.874Z" },
+]
+
+[[package]]
 name = "aiosignal"
 version = "1.4.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1102,18 +1111,6 @@ wheels = [
 ]
 
 [[package]]
-name = "httpx-limiter"
-version = "0.6.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "httpx" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/5d/6f/2148624ba67f69a6f0dc2c3b5f3cd546cbfc20e8e9e2be1ed52a3ba427a3/httpx_limiter-0.6.1.tar.gz", hash = "sha256:53c8e283e7b9308752917610edf82c30254e23d36fa8d71202c1dd09ce18a366", size = 14898, upload-time = "2026-05-01T15:24:22.259Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a0/d9/5cc0344c08cba0b2369081afcd752083bca13c454d8c0e0d8d1edb6a0cd4/httpx_limiter-0.6.1-py3-none-any.whl", hash = "sha256:98965b3f1633b164391631d269fea6cf154fa20ff51ca6495d60ac05d87f9ec0", size = 19985, upload-time = "2026-05-01T15:24:20.498Z" },
-]
-
-[[package]]
 name = "httpx-sse"
 version = "0.4.3"
 source = { registry = "https://pypi.org/simple" }
@@ -1622,7 +1619,7 @@ name = "nudge"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
-    { name = "httpx-limiter" },
+    { name = "aiolimiter" },
     { name = "pydantic-ai" },
     { name = "python-dotenv" },
 ]
@@ -1637,7 +1634,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "httpx-limiter", specifier = ">=0.6.1" },
+    { name = "aiolimiter", specifier = ">=1.2.1" },
     { name = "pydantic-ai", specifier = ">=1.103.0" },
     { name = "python-dotenv", specifier = ">=1.2.2" },
 ]

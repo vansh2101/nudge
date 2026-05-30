@@ -12,7 +12,7 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "httpx-limiter>=0.6.1",
+    "aiolimiter>=1.2.1",
     "pydantic-ai>=1.103.0",
     "python-dotenv>=1.2.2",
 ]

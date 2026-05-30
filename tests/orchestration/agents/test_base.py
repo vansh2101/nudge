@@ -7,7 +7,7 @@ from orchestration.agents.base import BaseAgent
 
 
 class ConcreteAgent(BaseAgent):
-    async def execute(self) -> AsyncGenerator[Dict[str, Any], None]:
+    async def _execute(self) -> AsyncGenerator[Dict[str, Any], None]:
         yield {}
 
 
@@ -61,7 +61,7 @@ class TestGetInstructions:
 class TestExecuteContract:
     @staticmethod
     def test_execute_is_abstract():
-        assert getattr(BaseAgent.execute, "__isabstractmethod__", False)
+        assert getattr(BaseAgent._execute, "__isabstractmethod__", False)
 
     @staticmethod
     async def test_execute_is_async_generator(mock_module):
