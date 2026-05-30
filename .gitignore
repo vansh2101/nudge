@@ -11,5 +11,6 @@ wheels/
 
 # Hidden Files
 .env
+.coverage
 
 Nudge PRD.md

@@ -1,1 +1,5 @@
 HARVEST_AGENT = "harvest"
+MINER_AGENT = "miner"
+EDITOR_AGENT = "editor"
+WRITER_AGENT = "writer"
+DISRUPTOR_AGENT = "disruptor"
