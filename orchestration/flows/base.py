@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+from orchestration.models import FlowResult
 
 
 class BaseFlow(ABC):
@@ -6,5 +7,5 @@ class BaseFlow(ABC):
         pass
 
     @abstractmethod
-    async def invoke(self):
+    def invoke(self) -> FlowResult:
         pass

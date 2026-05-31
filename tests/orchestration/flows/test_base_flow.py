@@ -1,11 +1,12 @@
 import pytest
 
 from orchestration.flows.base import BaseFlow
+from orchestration.models import FlowResult, Status
 
 
 class ConcreteFlow(BaseFlow):
-    async def invoke(self):
-        return "done"
+    def invoke(self) -> FlowResult:
+        return FlowResult(status=Status.SUCCESS, message="ok")
 
 
 class TestInstantiation:
@@ -26,7 +27,8 @@ class TestInvokeContract:
         assert getattr(BaseFlow.invoke, "__isabstractmethod__", False)
 
     @staticmethod
-    async def test_invoke_is_callable_on_concrete_subclass():
+    def test_invoke_returns_flow_result():
         flow = ConcreteFlow()
-        result = await flow.invoke()
-        assert result == "done"
+        result = flow.invoke()
+        assert isinstance(result, FlowResult)
+        assert result.status == Status.SUCCESS
