@@ -13,4 +13,7 @@ wheels/
 .env
 .coverage
 
+# Data dir
+brain/
+
 Nudge PRD.md

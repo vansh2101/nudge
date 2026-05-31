@@ -1,4 +1,4 @@
-import os
+from pathlib import Path
 
 # Agents
 HARVEST_AGENT = "harvest"
@@ -8,9 +8,13 @@ WRITER_AGENT = "writer"
 DISRUPTOR_AGENT = "disruptor"
 
 # Paths
-_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_ROOT = Path(__file__).parent.parent
+_BRAIN = _ROOT / "brain"
 
-DATABASE_PATH = os.path.join(_ROOT, "brain/nudge.db")
+DATABASE_PATH = _BRAIN / "nudge.db"
+MEMORY_DIR = _BRAIN / "memory"
+NOTEPADS_DIR = _BRAIN / "notepads"
+VOICE_DIR = _BRAIN / "voice"
 
 # Miscellaneous
 DEFAULT_TIMEZONE = "Asia/Kolkata"
