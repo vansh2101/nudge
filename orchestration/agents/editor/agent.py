@@ -18,9 +18,7 @@ class EditorAgent(BaseAgent):
     def __init__(self):
         super().__init__(EDITOR_AGENT, rate_limit=RPM)
 
-        provider = GoogleProvider(
-            api_key=settings.GOOGLE_API_KEY
-        )
+        provider = GoogleProvider(api_key=settings.GOOGLE_API_KEY)
         model = GoogleModel(
             model_name="gemini-3.5-flash",
             provider=provider,
