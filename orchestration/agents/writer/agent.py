@@ -4,10 +4,10 @@ from pydantic_ai import Agent
 from pydantic_ai.models.ollama import OllamaModel
 from pydantic_ai.providers.ollama import OllamaProvider
 
-from config.constants import WRITER_AGENT
 from orchestration.agents.base import BaseAgent
 from orchestration.logger import logger
 from orchestration.agents.writer.models import WriterConfig, WriterResult
+from shared.constants import WRITER_AGENT
 
 
 class WriterAgent(BaseAgent):

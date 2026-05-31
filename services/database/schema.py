@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 from sqlalchemy import types, func, ForeignKey
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
-from config.constants import DEFAULT_TIMEZONE
+from shared.constants import DEFAULT_TIMEZONE
 
 
 # ================= Base Class =================

@@ -4,7 +4,7 @@ import pytest
 
 from orchestration.agents.miner.agent import MinerAgent
 from orchestration.agents.miner.models import MinerConfig, MinerResult
-from config.constants import MINER_AGENT
+from shared.constants import MINER_AGENT
 
 
 @pytest.fixture

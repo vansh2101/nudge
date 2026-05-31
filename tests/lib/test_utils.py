@@ -1,6 +1,6 @@
 import re
 
-from lib.utils import resolve_date
+from shared.utils import resolve_date
 
 
 class TestResolveDate:

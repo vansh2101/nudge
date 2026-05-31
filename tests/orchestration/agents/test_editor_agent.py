@@ -4,7 +4,7 @@ import pytest
 
 from orchestration.agents.editor.agent import EditorAgent
 from orchestration.agents.editor.models import EditorConfig, EditorResult
-from config.constants import EDITOR_AGENT
+from shared.constants import EDITOR_AGENT
 
 
 @pytest.fixture

@@ -4,11 +4,11 @@ from pydantic_ai import Agent
 from pydantic_ai.models.openrouter import OpenRouterModel
 from pydantic_ai.providers.openrouter import OpenRouterProvider
 
-from config.constants import DISRUPTOR_AGENT
-from config.settings import settings
 from orchestration.agents.base import BaseAgent
 from orchestration.logger import logger
 from orchestration.agents.disruptor.models import DisruptorConfig, DisruptorResult
+from shared.constants import DISRUPTOR_AGENT
+from shared.settings import settings
 
 
 RPM = 1

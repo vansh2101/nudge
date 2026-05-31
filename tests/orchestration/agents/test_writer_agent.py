@@ -4,7 +4,7 @@ import pytest
 
 from orchestration.agents.writer.agent import WriterAgent
 from orchestration.agents.writer.models import WriterConfig, WriterResult
-from config.constants import WRITER_AGENT
+from shared.constants import WRITER_AGENT
 
 
 @pytest.fixture
