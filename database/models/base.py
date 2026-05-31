@@ -1,8 +1,9 @@
+from abc import ABC
 from sqlalchemy.orm import Session
 from database.logger import logger
 
 
-class DBBaseModel:
+class DBBaseModel(ABC):
     def __init__(self, session: Session, schema_class):
         self.session = session
         self.model = schema_class
