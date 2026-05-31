@@ -1,7 +1,7 @@
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from config.constants import DEFAULT_TIMEZONE
+from shared.constants import DEFAULT_TIMEZONE
 
 
 def resolve_date(date: str | None = None) -> str:

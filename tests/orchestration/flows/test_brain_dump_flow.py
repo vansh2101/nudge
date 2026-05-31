@@ -1,6 +1,6 @@
 import pytest
 
-from memory.service import MemoryService
+from memory import MemoryService
 from orchestration.flows.brain_dump import BrainDumpFlow
 from orchestration.models import Status
 

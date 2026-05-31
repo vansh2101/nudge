@@ -4,7 +4,7 @@ import pytest
 
 from orchestration.agents.disruptor.agent import DisruptorAgent
 from orchestration.agents.disruptor.models import DisruptorConfig, DisruptorResult
-from config.constants import DISRUPTOR_AGENT
+from shared.constants import DISRUPTOR_AGENT
 
 
 @pytest.fixture

@@ -1,6 +1,6 @@
 import pytest
 
-from memory.service import MemoryService
+from memory import MemoryService
 
 
 @pytest.fixture

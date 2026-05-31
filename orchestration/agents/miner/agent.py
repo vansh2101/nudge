@@ -4,11 +4,11 @@ from pydantic_ai import Agent
 from pydantic_ai.models.openrouter import OpenRouterModel
 from pydantic_ai.providers.openrouter import OpenRouterProvider
 
-from config.constants import MINER_AGENT
-from config.settings import settings
 from orchestration.agents.base import BaseAgent
 from orchestration.logger import logger
 from orchestration.agents.miner.models import MinerConfig, MinerResult
+from shared.constants import MINER_AGENT
+from shared.settings import settings
 
 
 RPM = 1

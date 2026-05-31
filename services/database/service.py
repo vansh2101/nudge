@@ -4,8 +4,7 @@ from sqlalchemy.orm import sessionmaker
 
 from database.schema import Base
 from database.logger import logger
-
-from config.constants import DATABASE_PATH
+from shared.constants import DATABASE_PATH
 
 
 class DatabaseService:

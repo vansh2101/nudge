@@ -4,7 +4,7 @@ import pytest
 
 from orchestration.agents.harvest.agent import HarvestAgent
 from orchestration.agents.harvest.models import HarvestConfig, HarvestResult
-from config.constants import HARVEST_AGENT
+from shared.constants import HARVEST_AGENT
 
 
 @pytest.fixture

@@ -2,7 +2,7 @@ import pytest
 from sqlalchemy import create_engine, inspect
 from sqlalchemy.orm import sessionmaker
 
-from database.service import DatabaseService
+from database import DatabaseService
 from database.schema import TopicQueueSchema
 
 
