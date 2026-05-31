@@ -18,9 +18,7 @@ class MinerAgent(BaseAgent):
     def __init__(self):
         super().__init__(MINER_AGENT, rate_limit=RPM)
 
-        provider = OpenRouterProvider(
-            api_key=settings.OPENROUTER_API_KEY
-        )
+        provider = OpenRouterProvider(api_key=settings.OPENROUTER_API_KEY)
         model = OpenRouterModel(
             model_name="nvidia/nemotron-3-super-120b-a12b:free",
             provider=provider,

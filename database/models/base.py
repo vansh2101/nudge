@@ -43,6 +43,10 @@ class DBBaseModel:
             self.session.flush()
             logger.info("Delete operation on %s model", self.model.__name__)
             return True
-        
-        logger.warning("Delete operation failed on %s model: object with id %s not found", self.model.__name__, id)
+
+        logger.warning(
+            "Delete operation failed on %s model: object with id %s not found",
+            self.model.__name__,
+            id,
+        )
         return False

@@ -19,9 +19,7 @@ class HarvestAgent(BaseAgent):
         super().__init__(HARVEST_AGENT, rate_limit=RPM)
 
     def _init_agent(self, mcp_servers: list):
-        provider = GoogleProvider(
-            api_key=settings.GOOGLE_API_KEY
-        )
+        provider = GoogleProvider(api_key=settings.GOOGLE_API_KEY)
         model = GoogleModel(
             model_name="gemma-4-31b-it",
             provider=provider,
