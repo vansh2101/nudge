@@ -16,5 +16,7 @@ MEMORY_DIR = _BRAIN / "memory"
 NOTEPADS_DIR = _BRAIN / "notepads"
 VOICE_DIR = _BRAIN / "voice"
 
+MCP_CONFIG_PATH = _ROOT / "mcp_config.json"
+
 # Miscellaneous
 DEFAULT_TIMEZONE = "Asia/Kolkata"
